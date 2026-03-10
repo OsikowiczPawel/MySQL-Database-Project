@@ -1,0 +1,63 @@
+DROP TABLE IF EXISTS Dyscypliny, Polscy_medalisci, Medale, Miejsce;
+
+
+CREATE TABLE Dyscypliny (
+	Rok YEAR,
+	Dyscyplina VARCHAR(40),
+	Złoto VARCHAR(20),
+	Srebro VARCHAR(20),
+	Brąz VARCHAR(20),
+	PRIMARY KEY (Rok,Dyscyplina)
+);
+
+CREATE TABLE Polscy_medaliści (
+	Rok YEAR,
+	Polscy_złoci_medaliści VARCHAR(40),
+	PRIMARY KEY (Rok,Polscy_złoci_medaliści)
+);
+
+
+
+CREATE TABLE Miejsce (
+	Miasto VARCHAR(40),
+	Kraj VARCHAR(20),
+	PRIMARY KEY (Miasto)
+);
+
+CREATE TABLE Medale (
+	Rok YEAR,
+	Miasto VARCHAR(40),
+	Liczba_medali_dla_Polski INT,
+	PRIMARY KEY (Rok),
+	FOREIGN KEY (Miasto) REFERENCES Miejsce(Miasto)
+);
+
+
+
+INSERT INTO Dyscypliny VALUES
+(2024,"siatkowka mezczyzn","Francja","Polska","USA"),
+(2024,"pilka reczna kobiet","Norwegia","Francja","Dania"),
+(2021,"pilka nozna mezczyzn","Brazylia","Hiszpania","Meksyk"),
+(2016,"koszykowka mezczyzn","USA","Serbia","Hiszpania");
+
+
+INSERT INTO Polscy_medaliści VALUES
+(2024,"Aleksandra Miroslaw"),
+(2021,"Anita Wlodarczyk"),
+(2021,"Wojciech Nowicki"),
+(2021,"Dawid Tomala"),
+(2016,"Anita Wlodarczyk");
+
+
+INSERT INTO Miejsce VALUES
+("Paryz","Francja"),
+("Tokio","Japonia"),
+("Rio","Brazylia");
+
+INSERT INTO Medale VALUES
+(2024,"Paryz",10),
+(2021,"Tokio",14),
+(2016,"Rio",11);
+
+
+
